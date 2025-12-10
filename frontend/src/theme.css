@@ -1,0 +1,181 @@
+/* ---- GLOBAL STYLES ---- */
+body {
+  margin: 0;
+  padding: 0;
+  background: #0d0d0d;
+  color: white;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+/* ---- PAGE CONTAINER ---- */
+.page-wrapper {
+  max-width: 1150px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* ---- TITLE ---- */
+.title {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* ---- SEARCH BAR ---- */
+.search-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: white;
+  transition: 0.25s;
+}
+
+.search-input:focus {
+  border-color: #7f5bff;
+  outline: none;
+}
+
+/* ---- BUTTON ---- */
+.button-primary {
+  padding: 12px 22px;
+  background: #7f5bff;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.25s;
+}
+
+.button-primary:hover {
+  background: #6a46ff;
+}
+
+/* ---- FILTER ROW ---- */
+.filter-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filter-select {
+  padding: 10px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: white;
+  width: 170px;
+}
+
+/* ---- VIRTUAL TABLE ---- */
+.table-container {
+  border: 1px solid #333;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+}
+
+.table-row {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #242424;
+  transition: background 0.15s;
+}
+
+.table-row:hover {
+  background: #1d1d1d;
+}
+
+.col-title {
+  width: 38%;
+}
+
+.col-artist {
+  width: 23%;
+}
+
+.col-medium {
+  width: 23%;
+}
+
+.col-view {
+  width: 16%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---- VIEW BUTTON ---- */
+.view-btn {
+  padding: 8px 16px;
+  background: #7f5bff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  transition: 0.25s;
+}
+
+.view-btn:hover {
+  background: #6a46ff;
+}
+
+/* ---- DETAILS MODAL ---- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.modal-box {
+  width: 600px;
+  max-height: 80%;
+  background: #191919;
+  border-radius: 12px;
+  padding: 25px;
+  overflow-y: auto;
+  border: 1px solid #333;
+}
+
+.modal-close {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #7f5bff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+
+/* ---- GRAPH AREA ---- */
+.graph-wrapper {
+  margin-top: 30px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Fix react-force-graph canvas stacking */
+.graph-canvas canvas {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Ensure filters always appear above everything */
+.filters-container, 
+.filters-container select {
+  position: relative !important;
+  z-index: 9999 !important;
+}

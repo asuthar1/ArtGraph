@@ -1,0 +1,179 @@
+#######################################################################
+# SPARQL QUERIES USED IN ARTGRAPH BACKEND
+# This file includes all SPARQL queries executed by the Flask backend.
+# Each query includes comments explaining its Purpose, Which endpoint uses it & What part of the UI it supports.
+#######################################################################
+
+
+#######################################################################
+# Query 1 — Global Filter Metadata (Cached)
+# Endpoint: /api/filters
+# Purpose: Retrieve distinct values for medium, artistName, country, culture.
+# Used to populate dropdown filters in the frontend.
+#######################################################################
+
+PREFIX art: <http://artgraph.org/ontology/>
+
+SELECT DISTINCT ?medium ?artistName ?country ?culture
+WHERE {
+    OPTIONAL { ?s art:medium ?medium . }
+    OPTIONAL { ?s art:artistName ?artistName . }
+    OPTIONAL { ?s art:country ?country . }
+    OPTIONAL { ?s art:culture ?culture . }
+}
+
+
+#######################################################################
+# Query 2 — Base Search Query (No Filters)
+# Endpoint: /api/search?q=<keyword>
+# Purpose: Returns artworks whose titles contain the search text.
+# UI: Main search bar without filters applied.
+#######################################################################
+
+PREFIX art: <http://artgraph.org/ontology/>
+
+SELECT ?art ?title ?artistName ?medium ?country ?culture
+WHERE {
+    ?art a art:ManMadeObject ;
+         art:title ?title .
+    OPTIONAL { ?art art:artistName ?artistName . }
+    OPTIONAL { ?art art:medium ?medium . }
+    OPTIONAL { ?art art:country ?country . }
+    OPTIONAL { ?art art:culture ?culture . }
+    FILTER(CONTAINS(LCASE(STR(?title)), LCASE("{q}")))
+}
+LIMIT 200
+
+
+#######################################################################
+# Query 3 — Search Query with Filters
+# Endpoint: /api/search?q=...&medium=...&artist=...&country=...&culture=...
+# Purpose: Combines search keyword with any subset of filters.
+# UI: Search bar + dropdown filters.
+#######################################################################
+
+PREFIX art: <http://artgraph.org/ontology/>
+
+SELECT ?art ?title ?artistName ?medium ?country ?culture
+WHERE {
+    ?art a art:ManMadeObject ;
+         art:title ?title .
+    OPTIONAL { ?art art:artistName ?artistName . }
+    OPTIONAL { ?art art:medium ?medium . }
+    OPTIONAL { ?art art:country ?country . }
+    OPTIONAL { ?art art:culture ?culture . }
+
+    FILTER(CONTAINS(LCASE(STR(?title)), LCASE("{q}")))
+
+    # OPTIONAL FILTERS (inserted dynamically by backend)
+    {medium_filter}
+    {artist_filter}
+    {country_filter}
+    {culture_filter}
+}
+LIMIT 200
+
+
+#######################################################################
+# Query 4 — Distinct Medium Values
+# Endpoint: /api/filters
+# Purpose: Extract unique materials from the dataset.
+# UI: Populates “Medium” dropdown.
+#######################################################################
+
+PREFIX art: <http://artgraph.org/ontology/>
+
+SELECT DISTINCT ?medium
+WHERE { ?s art:medium ?medium . }
+
+
+#######################################################################
+# Query 5 — Distinct Artist Values
+# Endpoint: /api/filters
+# Purpose: Extract unique artist names.
+# UI: Populates “Artist” dropdown.
+#######################################################################
+
+PREFIX art: <http://artgraph.org/ontology/>
+
+SELECT DISTINCT ?artistName
+WHERE { ?s art:artistName ?artistName . }
+
+
+#######################################################################
+# Query 6 — Distinct Country Values
+# Endpoint: /api/filters
+# Purpose: Extract unique country strings.
+# UI: Populates “Country” dropdown.
+#######################################################################
+
+PREFIX art: <http://artgraph.org/ontology/>
+
+SELECT DISTINCT ?country
+WHERE { ?s art:country ?country . }
+
+
+#######################################################################
+# Query 7 — Distinct Culture Values
+# Endpoint: /api/filters
+# Purpose: Extract unique cultures from artworks.
+# UI: Populates “Culture” dropdown.
+#######################################################################
+
+PREFIX art: <http://artgraph.org/ontology/>
+
+SELECT DISTINCT ?culture
+WHERE { ?s art:culture ?culture . }
+
+
+#######################################################################
+# Query 8 — Artwork Detail Query
+# Endpoint: /api/artwork/<encoded_uri>
+# Purpose: Returns all metadata for a selected artwork.
+# UI: Artwork detail modal in frontend.
+#######################################################################
+
+PREFIX art: <http://artgraph.org/ontology/>
+
+SELECT ?prop ?value
+WHERE {
+    <{art_uri}> ?prop ?value .
+}
+
+
+#######################################################################
+# Query 9 — Graph Visualization Query (Node + Edge Extraction)
+# Endpoint: /api/graph
+# Purpose: Build graph view: artwork → related attributes.
+# UI: react-force-graph-2d component.
+#######################################################################
+
+PREFIX art: <http://artgraph.org/ontology/>
+
+SELECT ?art ?title ?artist ?artistName ?medium ?country ?culture
+WHERE {
+    ?art a art:ManMadeObject ;
+         art:title ?title .
+
+    OPTIONAL { ?art art:artistName ?artistName . }
+    OPTIONAL { ?art art:artist ?artist . }
+    OPTIONAL { ?art art:medium ?medium . }
+    OPTIONAL { ?art art:country ?country . }
+    OPTIONAL { ?art art:culture ?culture . }
+}
+LIMIT 200
+
+
+#######################################################################
+# Query 10 — Graph Neighbors for Selected Artwork (If implemented)
+# Endpoint: /api/graph?uri=<artwork>
+# Purpose: Fetch neighbors linked directly to a selected artwork.
+# UI: Graph expansion when clicking a node.
+#######################################################################
+
+PREFIX art: <http://artgraph.org/ontology/>
+
+SELECT ?prop ?value
+WHERE {
+    <{art_uri}> ?prop ?value .
+}
